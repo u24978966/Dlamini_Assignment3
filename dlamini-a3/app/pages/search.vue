@@ -35,7 +35,7 @@
     
     h1 {
         font-family: "Cal Sans", sans-serif;
-        font-size: 2rem;
+        font-size: 2.1rem;
     }
 
     .main {
