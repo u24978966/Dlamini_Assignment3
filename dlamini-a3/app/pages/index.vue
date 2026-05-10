@@ -1,22 +1,23 @@
+<!--Dlamini u24978966-->
 <script setup>
-const config = useRuntimeConfig()
+  const config = useRuntimeConfig()
 
-const { data } = await useFetch(
-  `${config.public.strapiUrl}/api/posts?populate=image`
-)
+  const { data } = await useFetch(
+    `${config.public.strapiUrl}/api/posts?populate=image`
+  )
 
-const posts = computed(() => data.value?.data || [])
-const selectedCategory = ref('Categories')
+  const posts = computed(() => data.value?.data || [])
+  const selectedCategory = ref('Categories')
 
-const categories = computed(() => {
-  const ctg = posts.value.map(post => post.category)
-  return ['Categories', ...new Set(ctg)]
-})
+  const categories = computed(() => {
+    const ctg = posts.value.map(post => post.category)
+    return ['Categories', ...new Set(ctg)]
+  })
 
-const filteredPosts = computed(() => {
-  if (selectedCategory.value === 'Categories') return posts.value
-  return posts.value.filter(post => post.category === selectedCategory.value)
-})
+  const filteredPosts = computed(() => {
+    if (selectedCategory.value === 'Categories') return posts.value
+    return posts.value.filter(post => post.category === selectedCategory.value)
+  })
 </script>
 
 <template>

@@ -1,19 +1,20 @@
+<!--DLAMINI u24978966-->
 <script setup>
-const config = useRuntimeConfig()
+  const config = useRuntimeConfig()
 
-const props = defineProps({
-  post: {
-    type: Object,
-    required: true
-  }
-})
+  const props = defineProps({
+    post: {
+      type: Object,
+      required: true
+    }
+  })
 
-const snippet = computed(() => {
-  const blocks = props.post.content
-  if (!blocks || blocks.length === 0) return ''
-  // Get text from first block
-  return blocks[0]?.children?.[0]?.text?.slice(0, 100) + '...' || ''
-})
+  const snippet = computed(() => {
+    const blocks = props.post.content
+    if (!blocks || blocks.length === 0) return ''
+    // Get text from first block
+    return blocks[0]?.children?.[0]?.text?.slice(0, 100) + '...' || ''
+  })
 </script>
 
 <template>
