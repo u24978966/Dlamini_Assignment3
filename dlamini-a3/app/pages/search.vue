@@ -24,7 +24,7 @@
         <div v-for="post in filteredPosts" :key="post.id" class="filtered">
             <h2>{{ post.title }}</h2>
             <p> {{ post.author }}</p>
-            <NuxtLink :to="`/posts/${post.slug}`" class="link">Read more</NuxtLink>
+            <NuxtLink :to="`/posts/${post.slug}`" class="link">Read More On Post</NuxtLink>
         </div>
     </div>
 </template>
