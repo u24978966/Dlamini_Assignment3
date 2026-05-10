@@ -23,6 +23,6 @@
   }
 
   .navig:hover {
-    color:aqua;
+    color:rgb(135, 135, 253);
   }
 </style>
